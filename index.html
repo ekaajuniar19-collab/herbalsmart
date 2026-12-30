@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HerbalSmart — AI Identifikasi Herbal & Pangan Fungsional</title>
+  <meta name="description" content="Identifikasi 10 tanaman herbal Indonesia, deteksi bukan herbal, klasifikasi manfaat kesehatan, dan rekomendasi 20 resep pangan fungsional berbasis MobileNetV2 AI." />
+  <link rel="icon" href="assets/images/app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body>
+  <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+  <input id="galleryInput" type="file" accept="image/*" class="hidden" />
+
+  <div class="app-shell">
+    <!-- MAIN SHELL VIEW -->
+    <div id="mainView">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-icon" src="assets/images/app_icon.png" alt="HerbalSmart" />
+          <div>
+            <h1>Herbal<span>Smart</span></h1>
+            <p>AI Identifikasi Herbal &amp; Non-Herbal</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="pill-btn apk-btn" data-apk-link href="#">⬇ APK</a>
+          <button class="pill-btn" onclick="openHistoryModal()">
+            🕒 Riwayat <span id="historyCountBadge" class="badge-count">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- BERANDA TAB -->
+      <main id="homeTabPane" class="content">
+        <div class="ai-status-bar">
+          <div><span id="aiStatusDot" class="ai-dot"></span><span id="aiStatusText">Memuat model AI MobileNetV2...</span></div>
+        </div>
+
+        <section class="hero-card">
+          <div>
+            <div class="hero-badge">✓ 10 Herbal • 20 Resep Sehat</div>
+            <h2>Halo, Sahabat Sehat!</h2>
+            <p>Kenali tanaman herbal, deteksi daun bukan herbal, manfaat kesehatan &amp; olahan pangan fungsional secara cepat.</p>
+          </div>
+          <img class="hero-art" src="assets/images/hero_wellness.jpg" alt="Herbal Wellness" />
+        </section>
+
+        <section class="scan-card">
+          <div class="viewfinder">📷</div>
+          <p>Arahkan kamera ke rimpang atau daun herbal (atau unggah foto daun biasa untuk uji deteksi <strong>Bukan Herbal</strong>)</p>
+          <button class="btn-scan-main" onclick="triggerFileInput('camera')">
+            ⛶ PINDAI TANAMAN HERBAL SEKARANG
+          </button>
+        </section>
+
+        <button class="gallery-tile" onclick="triggerFileInput('gallery')">
+          <div class="gallery-tile-left">
+            <div class="tile-icon">🖼️</div>
+            <div>
+              <h3>Pilih Gambar dari Galeri / Laptop</h3>
+              <p>Analisis foto herbal atau daun non-herbal langsung di browser</p>
+            </div>
+          </div>
+          <span style="font-size:20px;color:var(--text-muted);">›</span>
+        </button>
+
+        <section class="apk-download-card">
+          <div>
+            <h4>📱 Versi Aplikasi Android (APK Offline)</h4>
+            <p>HerbalSmart-release.apk (63,2 MB) • Model baru + deteksi Bukan Herbal</p>
+          </div>
+          <a class="btn-apk-dl" data-apk-link href="#">⬇ Unduh APK</a>
+        </section>
+
+        <div class="section-header">
+          <h3>Filter Kategori Informasi Manfaat:</h3>
+        </div>
+        <div class="chips-row">
+          <button class="chip category-chip active" onclick="selectCategory('Semua', this)">⊞ Semua</button>
+          <button class="chip category-chip" onclick="selectCategory('Imunitas', this)">🛡️ Imunitas</button>
+          <button class="chip category-chip" onclick="selectCategory('Antiinflamasi', this)">🔥 Antiinflamasi</button>
+          <button class="chip category-chip" onclick="selectCategory('Antioksidan', this)">✨ Antioksidan</button>
+          <button class="chip category-chip" onclick="selectCategory('Pencernaan', this)">🌿 Pencernaan</button>
+          <button class="chip category-chip" onclick="selectCategory('Hepatoprotektor', this)">💚 Hepatoprotektor</button>
+        </div>
+
+        <div class="section-header">
+          <h3>Katalog Tanaman Herbal Populer:</h3>
+          <span id="herbCountPill" class="count-pill">10 tanaman</span>
+        </div>
+        <div id="herbGrid" class="herb-grid"></div>
+      </main>
+
+      <!-- PANGAN TAB -->
+      <main id="panganTabPane" class="content hidden">
+        <div class="section-header" style="margin-top:4px;">
+          <h3>Pangan Fungsional Herbal</h3>
+          <span class="count-pill">20 resep</span>
+        </div>
+        <input id="recipeSearch" class="search-box" type="search" placeholder="Cari resep (misal: Kunyit, Jahe, Kelor, Teh, Jamu)..." />
+        <div id="recipeList" class="recipe-list"></div>
+      </main>
+    </div>
+
+    <!-- RESULT / NON-HERBAL VIEW -->
+    <div id="resultView" class="hidden"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button id="navHome" class="nav-item active" onclick="switchTab('home')">
+      <span style="font-size:18px;">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-scan-fab" title="Pindai Tanaman Herbal" onclick="triggerFileInput('gallery')">⛶</button>
+    <button id="navPangan" class="nav-item" onclick="switchTab('pangan')">
+      <span style="font-size:18px;">🍽️</span>
+      <span>Pangan</span>
+    </button>
+  </nav>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">Mengidentifikasi Gambar...</div>
+      <div style="font-size:12px;opacity:0.82;">Preprocessing 224×224 &amp; inferensi 3-View TTA MobileNetV2</div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="genericModal" class="overlay hidden" onclick="if(event.target===this) closeModal()">
+    <div id="genericModalBody" class="modal-box"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
