@@ -1,10 +1,13 @@
-// HerbalSmart Web App — Client-Side MobileNetV2 ONNX 3-View TTA + Knowledge Base
+// HerbalSmart v3 Web App — Client-Side 31-Class MobileNetV2 ONNX 3-View TTA
+// 30 Indonesian Herbal Plants + Bukan Herbal + 91 Core Recipes + 10,080 Functional Food Combinations
 
 let ortSession = null;
 let modelLoadingPromise = null;
 let selectedCategory = "Semua";
 let activeTab = "home";
-const HISTORY_KEY = "herbalsmart_web_history_v1";
+let panganMode = "core";
+let comboLimit = 24;
+const HISTORY_KEY = "herbalsmart_web_history_v3";
 
 function formatPct(score) {
   return (score * 100).toFixed(1).replace(".", ",") + "%";
@@ -25,7 +28,7 @@ function getHistory() {
 function saveHistoryItem(entry) {
   const list = getHistory();
   list.unshift(entry);
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 30)));
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 40)));
   updateHistoryBadge();
 }
 
@@ -42,7 +45,7 @@ async function ensureModelLoaded() {
   const dot = document.getElementById("aiStatusDot");
   const txt = document.getElementById("aiStatusText");
   if (dot) dot.className = "ai-dot";
-  if (txt) txt.textContent = "Memuat model AI MobileNetV2 (ONNX)...";
+  if (txt) txt.textContent = "Memuat model AI MobileNetV2 31-Kelas (10.000+ foto)...";
 
   modelLoadingPromise = (async () => {
     try {
@@ -54,7 +57,7 @@ async function ensureModelLoaded() {
         executionProviders: ["wasm"]
       });
       if (dot) dot.className = "ai-dot ready";
-      if (txt) txt.textContent = "AI MobileNetV2 (3-View TTA) siap — 100% luring di browser";
+      if (txt) txt.textContent = "AI MobileNetV2 31-Kelas (3-View TTA) siap — 30 Herbal + Bukan Herbal";
       return ortSession;
     } catch (err) {
       if (dot) dot.className = "ai-dot error";
@@ -245,9 +248,10 @@ function renderNonHerbalResult(dataUrl, pred) {
   const isExplicit = pred.isExplicitNonHerb;
   const nonHerbScore = pred.topLabel === "bukan_herbal" ? pred.confidence : pred.nonHerbProbability;
   const supportedChips = window.HERBAL_DB.map(
-    (h) => `<span class="chip" style="cursor:default;font-size:11.5px;padding:5px 10px;">${h.nama_lokal}</span>`
+    (h) => `<span class="chip" style="cursor:default;font-size:11px;padding:4px 9px;">${h.nama_lokal}</span>`
   ).join("");
 
+  const threshPct = Math.round(window.HERBAL_CONFIG.confidenceThreshold * 100);
   const container = document.getElementById("resultView");
   container.innerHTML = `
     <div class="result-topbar non-herbal">
@@ -259,7 +263,7 @@ function renderNonHerbalResult(dataUrl, pred) {
         <img src="${dataUrl}" alt="Foto yang dipindai" />
         <div class="photo-badge-top non-herbal">⊘ BUKAN HERBAL</div>
         <div class="photo-badge-bottom non-herbal">
-          ${isExplicit ? "Daun / Objek Bukan Herbal" : "Tidak Cocok (< 75%)"} • ${pred.inferenceMs}ms
+          ${isExplicit ? "Daun / Objek Bukan Herbal" : `Tidak Cocok (< ${threshPct}%)`} • ${pred.inferenceMs}ms
         </div>
       </div>
 
@@ -271,8 +275,8 @@ function renderNonHerbalResult(dataUrl, pred) {
         <p style="margin-top:8px;">
           ${
             isExplicit
-              ? `Objek atau daun pada foto ini terdeteksi sebagai <strong>BUKAN HERBAL</strong> (skor Bukan Herbal: <strong>${formatPct(nonHerbScore)}</strong>). Foto tersebut kemungkinan adalah daun tanaman biasa, tanaman hias, atau objek lain yang bukan termasuk dalam 10 jenis tanaman herbal HerbalSmart.`
-              : `Foto ini tidak dapat dikenali sebagai salah satu dari 10 tanaman herbal HerbalSmart karena tingkat keyakinan model (<strong>${formatPct(pred.confidence)}</strong>) masih di bawah ambang batas 75%. Kemungkinan foto adalah daun/objek bukan herbal atau gambar kurang fokus.`
+              ? `Objek atau daun pada foto ini terdeteksi sebagai <strong>BUKAN HERBAL</strong> (skor Bukan Herbal: <strong>${formatPct(nonHerbScore)}</strong>). Foto tersebut kemungkinan adalah daun tanaman biasa, tanaman hias, atau objek lain yang bukan termasuk dalam 30 jenis tanaman herbal HerbalSmart.`
+              : `Foto ini tidak dapat dikenali sebagai salah satu dari 30 tanaman herbal HerbalSmart karena tingkat keyakinan model (<strong>${formatPct(pred.confidence)}</strong>) masih di bawah ambang batas ${threshPct}%. Kemungkinan foto adalah daun/objek bukan herbal atau gambar kurang fokus.`
           }
         </p>
       </div>
@@ -283,7 +287,7 @@ function renderNonHerbalResult(dataUrl, pred) {
       </div>
 
       <div class="info-card" style="background:var(--mint-surface);">
-        <h3>🌿 10 Tanaman Herbal yang Didukung</h3>
+        <h3>🌿 30 Tanaman Herbal yang Didukung</h3>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">${supportedChips}</div>
       </div>
 
@@ -317,7 +321,7 @@ function renderHerbResult(herb, dataUrl, pred) {
       (r) => `
       <div style="padding:13px;border-radius:14px;border:1px solid var(--card-border);background:#fff;margin-bottom:10px;">
         <div style="font-size:14.5px;font-weight:800;color:var(--forest-deep);margin-bottom:6px;">🍵 ${r.nama_olahan}</div>
-        <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Bahan & Takaran:</div>
+        <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Bahan &amp; Takaran:</div>
         <pre style="margin-bottom:8px;">${r.bahan_takaran}</pre>
         <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Cara Pengolahan:</div>
         <pre>${r.cara_pengolahan}</pre>
@@ -363,12 +367,15 @@ function renderHerbResult(herb, dataUrl, pred) {
       </div>
 
       <div class="info-card">
-        <h3>🥗 Rekomendasi Pangan Fungsional (${herb.pangan_fungsional.length} Resep)</h3>
+        <h3>🥗 Rekomendasi Pangan Fungsional (${herb.pangan_fungsional.length} Resep Inti + 336 Kombinasi)</h3>
         ${recipesHtml}
+        <button class="btn-outline" style="width:100%;margin-top:4px;" onclick="openHerbCombos('${herb.kode_kelas}')">
+          ✨ Lihat 336 Kombinasi Olahan ${herb.nama_lokal}
+        </button>
       </div>
 
       <div class="warn-box">
-        <strong>⚠️ Kontraindikasi & Batas Aman:</strong><br/>${herb.kontraindikasi}
+        <strong>⚠️ Kontraindikasi &amp; Batas Aman:</strong><br/>${herb.kontraindikasi}
       </div>
 
       <div class="action-row">
@@ -378,6 +385,16 @@ function renderHerbResult(herb, dataUrl, pred) {
     </div>
   `;
   showView("resultView");
+}
+
+function openHerbCombos(kodeKelas) {
+  switchTab("pangan");
+  switchPanganMode("combo");
+  const sel = document.getElementById("comboHerbSelect");
+  if (sel) {
+    sel.value = kodeKelas;
+    renderComboResults(true);
+  }
 }
 
 function renderHerbsGrid() {
@@ -426,7 +443,8 @@ function renderRecipesList() {
         (x) =>
           x.nama_olahan.toLowerCase().includes(q) ||
           x.herb.nama_lokal.toLowerCase().includes(q) ||
-          x.herb.kategori_utama.toLowerCase().includes(q)
+          x.herb.kategori_utama.toLowerCase().includes(q) ||
+          x.bahan_takaran.toLowerCase().includes(q)
       )
     : all;
 
@@ -443,6 +461,125 @@ function renderRecipesList() {
       </div>`
     )
     .join("");
+}
+
+// ---- 10,080 Structured Functional Food & Benefit Combination Explorer ----
+function initComboFilters() {
+  const m = window.COMBO_MATRIX;
+  if (!m) return;
+  const hSel = document.getElementById("comboHerbSelect");
+  const tSel = document.getElementById("comboTargetSelect");
+  const fSel = document.getElementById("comboFormatSelect");
+  const bSel = document.getElementById("comboBoosterSelect");
+
+  hSel.innerHTML = `<option value="ALL">🌿 Semua Herbal (30)</option>` +
+    window.HERBAL_DB.map((h) => `<option value="${h.kode_kelas}">${h.nama_lokal}</option>`).join("");
+  tSel.innerHTML = `<option value="ALL">💚 Semua Manfaat (8)</option>` +
+    m.targets.map((t) => `<option value="${t.id}">${t.id}</option>`).join("");
+  fSel.innerHTML = `<option value="ALL">🍵 Semua Olahan (6)</option>` +
+    m.formats.map((f) => `<option value="${f.id}">${f.nama}</option>`).join("");
+  bSel.innerHTML = `<option value="ALL">🍯 Semua Tambahan (7)</option>` +
+    m.boosters.map((b) => `<option value="${b.id}">${b.nama.split(" (")[0]}</option>`).join("");
+}
+
+function getFilteredCombos() {
+  const m = window.COMBO_MATRIX;
+  const hVal = document.getElementById("comboHerbSelect").value;
+  const tVal = document.getElementById("comboTargetSelect").value;
+  const fVal = document.getElementById("comboFormatSelect").value;
+  const bVal = document.getElementById("comboBoosterSelect").value;
+
+  const herbs = hVal === "ALL" ? window.HERBAL_DB : window.HERBAL_DB.filter((h) => h.kode_kelas === hVal);
+  const targets = tVal === "ALL" ? m.targets : m.targets.filter((t) => t.id === tVal);
+  const formats = fVal === "ALL" ? m.formats : m.formats.filter((f) => f.id === fVal);
+  const boosters = bVal === "ALL" ? m.boosters : m.boosters.filter((b) => b.id === bVal);
+
+  const totalMatching = herbs.length * targets.length * formats.length * boosters.length;
+  const items = [];
+  outer:
+  for (const h of herbs) {
+    for (const f of formats) {
+      for (const t of targets) {
+        for (const b of boosters) {
+          items.push({ herb: h, format: f, target: t, booster: b });
+          if (items.length >= comboLimit) break outer;
+        }
+      }
+    }
+  }
+  return { totalMatching, items };
+}
+
+function renderComboResults(resetLimit = false) {
+  if (resetLimit) comboLimit = 24;
+  const { totalMatching, items } = getFilteredCombos();
+  const sumEl = document.getElementById("comboMatchSummary");
+  if (sumEl) {
+    sumEl.textContent = `Menampilkan ${items.length.toLocaleString("id-ID")} dari ${totalMatching.toLocaleString("id-ID")} kombinasi cocok (total basis: ${window.COMBO_MATRIX.total.toLocaleString("id-ID")} rekomendasi)`;
+  }
+
+  const listEl = document.getElementById("comboList");
+  listEl.innerHTML = items
+    .map(
+      (c, idx) => `
+      <div class="recipe-card" onclick="openComboModal(${idx})">
+        <img src="${c.herb.asset_gambar}" alt="${c.herb.nama_lokal}" loading="lazy" />
+        <div>
+          <span class="herb-cat">${c.target.id} • ${c.format.porsi}</span>
+          <h4>${c.format.nama} ${c.herb.nama_lokal} + ${c.booster.nama.split(" (")[0]}</h4>
+          <p>${c.target.fokus}</p>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  window._currentComboItems = items;
+  const moreBtn = document.getElementById("comboLoadMoreBtn");
+  if (moreBtn) moreBtn.classList.toggle("hidden", items.length >= totalMatching);
+}
+
+function loadMoreCombos() {
+  comboLimit += 30;
+  renderComboResults(false);
+}
+
+function openComboModal(idx) {
+  const c = window._currentComboItems && window._currentComboItems[idx];
+  if (!c) return;
+  const h = c.herb;
+  const f = c.format;
+  const t = c.target;
+  const b = c.booster;
+
+  const modal = document.getElementById("genericModal");
+  const body = document.getElementById("genericModalBody");
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="herb-cat">${h.nama_lokal} • ${t.id}</span>
+      <button class="pill-btn" onclick="closeModal()">Tutup ✕</button>
+    </div>
+    <h2 style="font-size:18.5px;font-weight:900;color:var(--forest-deep);margin-bottom:8px;">
+      ${f.nama} ${h.nama_lokal} + ${b.nama.split(" (")[0]}
+    </h2>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px;">
+      <strong>Fokus Manfaat (${t.id}):</strong> ${t.fokus}. Mengandalkan senyawa aktif ${h.senyawa_aktif}.
+    </p>
+    <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">Bahan &amp; Takaran (${f.porsi}):</div>
+    <pre style="font-family:inherit;white-space:pre-wrap;font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">• ${h.nama_lokal} (${h.bagian_digunakan} segar/kering bersih, takaran saji harian)\n• ${b.nama} — ${b.peran}\n• Cairan dasar sesuai porsi (${f.porsi})</pre>
+    <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">Panduan Pengolahan:</div>
+    <pre style="font-family:inherit;white-space:pre-wrap;font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px;">1. Cuci bersih ${h.nama_lokal} (${h.bagian_digunakan.toLowerCase()}).\n2. Olah dengan metode: ${f.suhu}.\n3. Saring bila perlu, padukan dengan ${b.nama} saat suhu hangat/siap saji.\n4. Konsumsi 1 porsi (${f.porsi}) per hari setelah makan.</pre>
+    <div class="warn-box"><strong>⚠️ Kontraindikasi &amp; Keamanan:</strong><br/>${h.kontraindikasi}</div>
+  `;
+  modal.classList.remove("hidden");
+}
+
+function switchPanganMode(mode) {
+  panganMode = mode;
+  document.getElementById("coreRecipesPane").classList.toggle("hidden", mode !== "core");
+  document.getElementById("comboExplorerPane").classList.toggle("hidden", mode !== "combo");
+  document.getElementById("subTabCoreBtn").className = mode === "core" ? "btn-primary" : "btn-outline";
+  document.getElementById("subTabComboBtn").className = mode === "combo" ? "btn-primary" : "btn-outline";
+  if (mode === "combo") renderComboResults(true);
 }
 
 function openRecipeModal(idPangan) {
@@ -462,7 +599,7 @@ function openRecipeModal(idPangan) {
       <button class="pill-btn" onclick="closeModal()">Tutup ✕</button>
     </div>
     <h2 style="font-size:19px;font-weight:900;color:var(--forest-deep);margin-bottom:10px;">${found.nama_olahan}</h2>
-    <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">Bahan & Takaran:</div>
+    <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">Bahan &amp; Takaran:</div>
     <pre style="font-family:inherit;white-space:pre-wrap;font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">${found.bahan_takaran}</pre>
     <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">Cara Pengolahan:</div>
     <pre style="font-family:inherit;white-space:pre-wrap;font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px;">${found.cara_pengolahan}</pre>
@@ -513,7 +650,10 @@ function switchTab(tab) {
   document.getElementById("panganTabPane").classList.toggle("hidden", tab !== "pangan");
   document.getElementById("navHome").classList.toggle("active", tab === "home");
   document.getElementById("navPangan").classList.toggle("active", tab === "pangan");
-  if (tab === "pangan") renderRecipesList();
+  if (tab === "pangan") {
+    renderRecipesList();
+    if (panganMode === "combo") renderComboResults(false);
+  }
 }
 
 function selectCategory(cat, btn) {
@@ -530,12 +670,6 @@ function bindApkLinks() {
       a.href = url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-    } else {
-      a.href = "#";
-      a.onclick = (e) => {
-        e.preventDefault();
-        alert("Link APK Android belum ditautkan.");
-      };
     }
   });
 }
@@ -543,6 +677,7 @@ function bindApkLinks() {
 // ---- Boot ----
 window.addEventListener("DOMContentLoaded", () => {
   bindApkLinks();
+  initComboFilters();
   renderHerbsGrid();
   updateHistoryBadge();
 
@@ -554,6 +689,5 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("recipeSearch").addEventListener("input", renderRecipesList);
 
-  // Preload ONNX model in the background so scanning feels instant
   ensureModelLoaded().catch(() => {});
 });

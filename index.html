@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HerbalSmart — AI Identifikasi Herbal & Pangan Fungsional</title>
-  <meta name="description" content="Identifikasi 10 tanaman herbal Indonesia, deteksi bukan herbal, klasifikasi manfaat kesehatan, dan rekomendasi 20 resep pangan fungsional berbasis MobileNetV2 AI." />
+  <title>HerbalSmart v3 — AI Identifikasi 30 Herbal &amp; 10.000+ Rekomendasi Pangan Fungsional</title>
+  <meta name="description" content="Identifikasi 30 tanaman herbal Indonesia (termasuk Kemangi, Jahe, Kunyit, Kelor, Sirih, dll.), deteksi bukan herbal, manfaat kesehatan, dan 10.080 kombinasi rekomendasi pangan fungsional berbasis MobileNetV2 AI." />
   <link rel="icon" href="assets/images/app_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
           <img class="brand-icon" src="assets/images/app_icon.png" alt="HerbalSmart" />
           <div>
             <h1>Herbal<span>Smart</span></h1>
-            <p>AI Identifikasi Herbal &amp; Non-Herbal</p>
+            <p>AI 30 Herbal • 10.000+ Pangan Fungsional</p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -38,21 +38,21 @@
       <!-- BERANDA TAB -->
       <main id="homeTabPane" class="content">
         <div class="ai-status-bar">
-          <div><span id="aiStatusDot" class="ai-dot"></span><span id="aiStatusText">Memuat model AI MobileNetV2...</span></div>
+          <div><span id="aiStatusDot" class="ai-dot"></span><span id="aiStatusText">Memuat model AI MobileNetV2 31-Kelas...</span></div>
         </div>
 
         <section class="hero-card">
           <div>
-            <div class="hero-badge">✓ 10 Herbal • 20 Resep Sehat</div>
+            <div class="hero-badge">✓ 30 Herbal • 10.080 Rekomendasi Pangan</div>
             <h2>Halo, Sahabat Sehat!</h2>
-            <p>Kenali tanaman herbal, deteksi daun bukan herbal, manfaat kesehatan &amp; olahan pangan fungsional secara cepat.</p>
+            <p>Kenali 30 tanaman herbal Indonesia (termasuk Kemangi, Jahe, Kunyit, Kelor, Lidah Buaya, Serai, dll.), deteksi daun bukan herbal, manfaat &amp; olahan pangan fungsional.</p>
           </div>
           <img class="hero-art" src="assets/images/hero_wellness.jpg" alt="Herbal Wellness" />
         </section>
 
         <section class="scan-card">
           <div class="viewfinder">📷</div>
-          <p>Arahkan kamera ke rimpang atau daun herbal (atau unggah foto daun biasa untuk uji deteksi <strong>Bukan Herbal</strong>)</p>
+          <p>Arahkan kamera ke rimpang, daun, atau bunga herbal (dilatih pada <strong>10.000+ foto</strong> untuk 30 herbal + deteksi <strong>Bukan Herbal</strong>)</p>
           <button class="btn-scan-main" onclick="triggerFileInput('camera')">
             ⛶ PINDAI TANAMAN HERBAL SEKARANG
           </button>
@@ -63,7 +63,7 @@
             <div class="tile-icon">🖼️</div>
             <div>
               <h3>Pilih Gambar dari Galeri / Laptop</h3>
-              <p>Analisis foto herbal atau daun non-herbal langsung di browser</p>
+              <p>Analisis foto herbal (misal Kemangi, Jahe, Kelor) atau daun non-herbal di browser</p>
             </div>
           </div>
           <span style="font-size:20px;color:var(--text-muted);">›</span>
@@ -71,8 +71,8 @@
 
         <section class="apk-download-card">
           <div>
-            <h4>📱 Versi Aplikasi Android (APK Offline)</h4>
-            <p>HerbalSmart-release.apk (63,2 MB) • Model baru + deteksi Bukan Herbal</p>
+            <h4>📱 Versi Aplikasi Android v3 (APK Offline)</h4>
+            <p>HerbalSmart-release.apk • Model 31-Kelas (10.000+ foto) + 30 Herbal &amp; Bukan Herbal</p>
           </div>
           <a class="btn-apk-dl" data-apk-link href="#">⬇ Unduh APK</a>
         </section>
@@ -87,11 +87,14 @@
           <button class="chip category-chip" onclick="selectCategory('Antioksidan', this)">✨ Antioksidan</button>
           <button class="chip category-chip" onclick="selectCategory('Pencernaan', this)">🌿 Pencernaan</button>
           <button class="chip category-chip" onclick="selectCategory('Hepatoprotektor', this)">💚 Hepatoprotektor</button>
+          <button class="chip category-chip" onclick="selectCategory('Pernapasan', this)">💨 Pernapasan</button>
+          <button class="chip category-chip" onclick="selectCategory('Relaksasi', this)">🧘 Relaksasi</button>
+          <button class="chip category-chip" onclick="selectCategory('Metabolisme', this)">⚡ Metabolisme</button>
         </div>
 
         <div class="section-header">
-          <h3>Katalog Tanaman Herbal Populer:</h3>
-          <span id="herbCountPill" class="count-pill">10 tanaman</span>
+          <h3>Katalog 30 Tanaman Herbal Indonesia:</h3>
+          <span id="herbCountPill" class="count-pill">30 tanaman</span>
         </div>
         <div id="herbGrid" class="herb-grid"></div>
       </main>
@@ -99,11 +102,46 @@
       <!-- PANGAN TAB -->
       <main id="panganTabPane" class="content hidden">
         <div class="section-header" style="margin-top:4px;">
-          <h3>Pangan Fungsional Herbal</h3>
-          <span class="count-pill">20 resep</span>
+          <h3>Pangan Fungsional &amp; Manfaat</h3>
+          <span class="count-pill">91 Resep + 10.080 Kombinasi</span>
         </div>
-        <input id="recipeSearch" class="search-box" type="search" placeholder="Cari resep (misal: Kunyit, Jahe, Kelor, Teh, Jamu)..." />
-        <div id="recipeList" class="recipe-list"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <button id="subTabCoreBtn" class="btn-primary" style="padding:10px;font-size:12.5px;" onclick="switchPanganMode('core')">
+            📖 Resep Inti (91)
+          </button>
+          <button id="subTabComboBtn" class="btn-outline" style="padding:10px;font-size:12.5px;" onclick="switchPanganMode('combo')">
+            ✨ 10.080 Kombinasi
+          </button>
+        </div>
+
+        <!-- CORE RECIPES PANE -->
+        <div id="coreRecipesPane">
+          <input id="recipeSearch" class="search-box" type="search" placeholder="Cari resep (misal: Kemangi, Kunyit, Jahe, Telang, Teh, Jamu)..." />
+          <div id="recipeList" class="recipe-list"></div>
+        </div>
+
+        <!-- 10,080 COMBINATION EXPLORER PANE -->
+        <div id="comboExplorerPane" class="hidden">
+          <div class="info-card" style="background:var(--mint-surface);margin-bottom:12px;">
+            <div style="font-size:13px;font-weight:800;color:var(--forest-deep);margin-bottom:8px;">
+              🧬 Eksplorator 10.080 Rekomendasi Pangan Fungsional &amp; Manfaat
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <select id="comboHerbSelect" class="search-box" style="margin:0;padding:9px;font-size:12px;" onchange="renderComboResults(true)"></select>
+              <select id="comboTargetSelect" class="search-box" style="margin:0;padding:9px;font-size:12px;" onchange="renderComboResults(true)"></select>
+              <select id="comboFormatSelect" class="search-box" style="margin:0;padding:9px;font-size:12px;" onchange="renderComboResults(true)"></select>
+              <select id="comboBoosterSelect" class="search-box" style="margin:0;padding:9px;font-size:12px;" onchange="renderComboResults(true)"></select>
+            </div>
+            <div id="comboMatchSummary" style="font-size:11.5px;font-weight:700;color:var(--primary-dark);">
+              Menampilkan kombinasi dari 10.080 rekomendasi terstruktur
+            </div>
+          </div>
+          <div id="comboList" class="recipe-list"></div>
+          <button id="comboLoadMoreBtn" class="btn-outline" style="width:100%;margin-top:12px;" onclick="loadMoreCombos()">
+            Muat Lebih Banyak Rekomendasi
+          </button>
+        </div>
       </main>
     </div>
 
@@ -129,7 +167,7 @@
     <div class="loading-box">
       <div class="spinner"></div>
       <div style="font-size:16px;font-weight:800;margin-bottom:6px;">Mengidentifikasi Gambar...</div>
-      <div style="font-size:12px;opacity:0.82;">Preprocessing 224×224 &amp; inferensi 3-View TTA MobileNetV2</div>
+      <div style="font-size:12px;opacity:0.82;">Preprocessing 224×224 &amp; inferensi 3-View TTA MobileNetV2 (31 Kelas)</div>
     </div>
   </div>
 
@@ -138,7 +176,7 @@
     <div id="genericModalBody" class="modal-box"></div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
