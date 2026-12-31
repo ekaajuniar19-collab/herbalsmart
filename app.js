@@ -57,7 +57,7 @@ async function ensureModelLoaded() {
         executionProviders: ["wasm"]
       });
       if (dot) dot.className = "ai-dot ready";
-      if (txt) txt.textContent = "AI MobileNetV2 31-Kelas (3-View TTA) siap — 30 Herbal + Bukan Herbal";
+      if (txt) txt.textContent = "AI MobileNetV2 v4 31-Kelas (5-View TTA) siap — 30 Herbal + Bukan Herbal";
       return ortSession;
     } catch (err) {
       if (dot) dot.className = "ai-dot error";
@@ -69,7 +69,7 @@ async function ensureModelLoaded() {
   return modelLoadingPromise;
 }
 
-// ---- Image Preprocessing matching Android TfliteHerbalClassifier.kt ----
+// ---- Image Preprocessing matching Android TfliteHerbalClassifier.kt (5-View Multi-Scale TTA) ----
 function imageToNCHWTensor(img, mode) {
   const size = 224;
   const canvas = document.createElement("canvas");
@@ -77,20 +77,37 @@ function imageToNCHWTensor(img, mode) {
   canvas.height = size;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
-  const minSide = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
-  let cropSize = minSide;
-  if (mode === "zoom82") {
-    cropSize = Math.max(32, Math.floor(minSide * 0.82));
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  const minSide = Math.min(natW, natH);
+
+  let sx = 0, sy = 0, sw = natW, sh = natH;
+  if (mode === "center" || mode === "hflip") {
+    sw = minSide;
+    sh = minSide;
+    sx = Math.floor((natW - sw) / 2);
+    sy = Math.floor((natH - sh) / 2);
+  } else if (mode === "zoom78") {
+    const cs = Math.max(32, Math.floor(minSide * 0.78));
+    sw = cs;
+    sh = cs;
+    sx = Math.floor((natW - cs) / 2);
+    sy = Math.floor((natH - cs) / 2);
+  } else if (mode === "upper82") {
+    const cs = Math.max(32, Math.floor(minSide * 0.82));
+    sw = cs;
+    sh = cs;
+    sx = Math.max(0, Math.floor((natW - cs) / 2));
+    sy = Math.max(0, Math.floor((natH - cs) * 0.25));
   }
-  const sx = Math.floor(((img.naturalWidth || img.width) - cropSize) / 2);
-  const sy = Math.floor(((img.naturalHeight || img.height) - cropSize) / 2);
+  // mode === "full": uses full image (0, 0, natW, natH)
 
   ctx.save();
   if (mode === "hflip") {
     ctx.translate(size, 0);
     ctx.scale(-1, 1);
   }
-  ctx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, size, size);
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
   ctx.restore();
 
   const rgba = ctx.getImageData(0, 0, size, size).data;
@@ -112,19 +129,27 @@ async function classifyImageElement(imgEl) {
   const session = await ensureModelLoaded();
   const t0 = performance.now();
 
-  const t1 = imageToNCHWTensor(imgEl, "center");
-  const t2 = imageToNCHWTensor(imgEl, "hflip");
-  const t3 = imageToNCHWTensor(imgEl, "zoom82");
-
-  const r1 = (await session.run({ input: t1 })).probabilities.data;
-  const r2 = (await session.run({ input: t2 })).probabilities.data;
-  const r3 = (await session.run({ input: t3 })).probabilities.data;
+  const views = [
+    { mode: "center", weight: 0.30 },
+    { mode: "hflip", weight: 0.20 },
+    { mode: "zoom78", weight: 0.20 },
+    { mode: "upper82", weight: 0.15 },
+    { mode: "full", weight: 0.15 }
+  ];
 
   const labels = window.HERBAL_LABELS;
+  const avg = new Float32Array(labels.length);
+  for (const v of views) {
+    const tensor = imageToNCHWTensor(imgEl, v.mode);
+    const out = (await session.run({ input: tensor })).probabilities.data;
+    for (let i = 0; i < labels.length; i++) {
+      avg[i] += v.weight * out[i];
+    }
+  }
+
   const probs = [];
   for (let i = 0; i < labels.length; i++) {
-    const p = 0.45 * r1[i] + 0.25 * r2[i] + 0.30 * r3[i];
-    probs.push({ label: labels[i], confidence: p });
+    probs.push({ label: labels[i], confidence: avg[i] });
   }
 
   const nonHerbEntry = probs.find((x) => x.label === "bukan_herbal");
@@ -132,13 +157,19 @@ async function classifyImageElement(imgEl) {
 
   probs.sort((a, b) => b.confidence - a.confidence);
   const top = probs[0];
+  const second = probs[1] || { label: "", confidence: 0 };
+  const top2Sum = top.confidence + (second.label !== "bukan_herbal" ? second.confidence : 0);
   const elapsedMs = Math.round(performance.now() - t0);
 
+  const cfg = window.HERBAL_CONFIG;
+  const softTh = cfg.softConfidenceThreshold || 0.40;
   const isExplicitNonHerb =
     top.label === "bukan_herbal" ||
-    nonHerbProbability >= window.HERBAL_CONFIG.nonHerbRejectThreshold;
+    nonHerbProbability >= cfg.nonHerbRejectThreshold;
   const isValidHerb =
-    !isExplicitNonHerb && top.confidence >= window.HERBAL_CONFIG.confidenceThreshold;
+    !isExplicitNonHerb &&
+    (top.confidence >= cfg.confidenceThreshold ||
+      (top.confidence >= softTh && nonHerbProbability < 0.12 && top2Sum >= 0.65));
 
   return {
     topLabel: top.label,

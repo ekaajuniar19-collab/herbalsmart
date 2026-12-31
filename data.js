@@ -71,9 +71,10 @@ window.HERBAL_CONFIG = {
   apkDownloadUrl: "https://drive.google.com/file/d/1dddYjHJ7TNW4rb33hbaOgf0rTqq7E9cB/view?usp=drivesdk",
   apkDirectDownloadUrl: "https://drive.google.com/uc?export=download&id=1dddYjHJ7TNW4rb33hbaOgf0rTqq7E9cB",
   apkFileName: "HerbalSmart-release.apk",
-  apkSizeText: "63,5 MB",
-  modelPath: "assets/models/herbalsmart_mobilenetv2.onnx?v=3",
-  confidenceThreshold: 0.70,
+  apkSizeText: "64,0 MB",
+  modelPath: "assets/models/herbalsmart_mobilenetv2.onnx?v=4",
+  confidenceThreshold: 0.50,
+  softConfidenceThreshold: 0.40,
   nonHerbRejectThreshold: 0.35,
   totalComboRecommendations: 10080
 };
