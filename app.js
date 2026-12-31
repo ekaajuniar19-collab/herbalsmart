@@ -57,7 +57,7 @@ async function ensureModelLoaded() {
         executionProviders: ["wasm"]
       });
       if (dot) dot.className = "ai-dot ready";
-      if (txt) txt.textContent = "AI MobileNetV2 v5 31-Kelas (5-View TTA, 11.461 foto) siap — 30 Herbal + Bukan Herbal";
+      if (txt) txt.textContent = "AI MobileNetV2 v6 31-Kelas (5-View TTA, Kebun + Google) siap — 30 Herbal + Bukan Herbal";
       return ortSession;
     } catch (err) {
       if (dot) dot.className = "ai-dot error";
@@ -315,6 +315,24 @@ function renderNonHerbalResult(dataUrl, pred) {
       <div class="info-card">
         <h3>📊 Analisis Probabilitas Model AI (Top 3)</h3>
         ${renderProbabilityBars(pred.topPredictions)}
+        ${
+          !isExplicit
+            ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--card-border);">
+                <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">
+                  💡 Atau buka detail kandidat herbal terdekat:
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${pred.topPredictions
+                    .filter((p) => p.label !== "bukan_herbal")
+                    .map(
+                      (p) =>
+                        `<button class="chip active" style="font-size:11.5px;padding:6px 11px;" onclick="openHerbDetail('${p.label}')">🌿 ${getDisplayName(p.label)} (${formatPct(p.confidence)}) →</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            : ""
+        }
       </div>
 
       <div class="info-card" style="background:var(--mint-surface);">

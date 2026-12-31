@@ -72,7 +72,7 @@ window.HERBAL_CONFIG = {
   apkDirectDownloadUrl: "https://drive.google.com/uc?export=download&id=1dddYjHJ7TNW4rb33hbaOgf0rTqq7E9cB",
   apkFileName: "HerbalSmart-release.apk",
   apkSizeText: "64,9 MB",
-  modelPath: "assets/models/herbalsmart_mobilenetv2.onnx?v=6",
+  modelPath: "assets/models/herbalsmart_mobilenetv2.onnx?v=7",
   confidenceThreshold: 0.50,
   softConfidenceThreshold: 0.40,
   nonHerbRejectThreshold: 0.35,
