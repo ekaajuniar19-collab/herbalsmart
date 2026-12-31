@@ -202,7 +202,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi dosis tinggi pada penderita batu empedu, penyumbatan saluran empedu, atau pengguna obat pengencer darah (antikoagulan). Batas aman harian: 1–3 g rimpang kering atau 5–10 g rimpang segar.",
     "kategori_utama": "Antiinflamasi",
     "bagian_digunakan": "Rimpang",
-    "asset_gambar": "assets/images/herbs/kunyit.jpg",
+    "asset_gambar": "assets/images/herbs/kunyit.jpg?v=5",
     "deskripsi_singkat": "Rimpang kuning jingga cerah kaya kurkumin sebagai agen antiinflamasi dan antioksidan alami.",
     "manfaat": [
       {
@@ -248,7 +248,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Batasi konsumsi maksimal 4 g jahe segar/hari pada penderita tukak lambung akut, GERD berat, serta pengguna antikoagulan.",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Rimpang",
-    "asset_gambar": "assets/images/herbs/jahe.jpg",
+    "asset_gambar": "assets/images/herbs/jahe.jpg?v=5",
     "deskripsi_singkat": "Rimpang aromatik pedas hangat yang efektif meningkatkan imunitas tubuh dan meredakan mual serta masuk angin.",
     "manfaat": [
       {
@@ -294,7 +294,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Tidak dianjurkan bagi penderita obstruksi saluran empedu atau batu empedu aktif. Konsultasikan ke dokter bagi ibu hamil.",
     "kategori_utama": "Hepatoprotektor",
     "bagian_digunakan": "Rimpang",
-    "asset_gambar": "assets/images/herbs/temulawak.jpg",
+    "asset_gambar": "assets/images/herbs/temulawak.jpg?v=5",
     "deskripsi_singkat": "Rimpang khas Nusantara beraroma tajam sebagai pelindung fungsi hati (hepatoprotektor) dan penambah nafsu makan.",
     "manfaat": [
       {
@@ -340,7 +340,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Konsumsi berlebihan dapat menyebabkan rasa hangat berlebih di lambung; hindari dosis pekat saat perut kosong pada maag berat.",
     "kategori_utama": "Pencernaan",
     "bagian_digunakan": "Rimpang",
-    "asset_gambar": "assets/images/herbs/kencur.jpg",
+    "asset_gambar": "assets/images/herbs/kencur.jpg?v=5",
     "deskripsi_singkat": "Rimpang kecil berdaging putih beraroma segar khas, bermanfaat melegakan tenggorokan, meredakan batuk, dan menambah stamina.",
     "manfaat": [
       {
@@ -386,7 +386,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari ekstrak berkonsentrasi tinggi pada penderita tukak lambung aktif atau ibu hamil tanpa pengawasan medis.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Rimpang",
-    "asset_gambar": "assets/images/herbs/lengkuas.jpg",
+    "asset_gambar": "assets/images/herbs/lengkuas.jpg?v=5",
     "deskripsi_singkat": "Rimpang berserat harum kaya flavonoid galangin sebagai antioksidan, antimikroba, dan pereda peradangan.",
     "manfaat": [
       {
@@ -432,7 +432,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi akar/kulit batang kelor. Pantau gula darah & tekanan darah bila mengonsumsi obat diabetes/hipertensi.",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_kelor.jpg",
+    "asset_gambar": "assets/images/herbs/daun_kelor.jpg?v=5",
     "deskripsi_singkat": "Superfood lokal bergizi tinggi yang kaya vitamin, mineral esensial, serta antioksidan kuat kuersetin untuk daya tahan tubuh.",
     "manfaat": [
       {
@@ -478,7 +478,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Gunakan wajar (maksimal 3–5 lembar/hari untuk seduhan). Hindari mengunyah bersama pinang/tembakau.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_sirih.jpg",
+    "asset_gambar": "assets/images/herbs/daun_sirih.jpg?v=5",
     "deskripsi_singkat": "Daun berbentuk hati beraroma khas kaya kavikol dan eugenol sebagai antiseptik alami, antioksidan, dan pelindung pencernaan.",
     "manfaat": [
       {
@@ -524,7 +524,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "TIDAK dianjurkan bagi ibu hamil, menyusui, penderita hipotensi, atau pengguna imunosupresan/antikoagulan. Konsumsi setelah makan.",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Daun & Herba",
-    "asset_gambar": "assets/images/herbs/sambiloto.jpg",
+    "asset_gambar": "assets/images/herbs/sambiloto.jpg?v=5",
     "deskripsi_singkat": "Herba tropis berasa pahit khas ('King of Bitters') dengan andrografolid kuat untuk imunitas dan perlindungan hati.",
     "manfaat": [
       {
@@ -570,7 +570,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari tanpa konsultasi dokter pada gagal ginjal kronis, edema jantung/ginjal, atau pengguna diuretik resep. Perbanyak minum air putih.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Daun & Pucuk",
-    "asset_gambar": "assets/images/herbs/kumis_kucing.jpg",
+    "asset_gambar": "assets/images/herbs/kumis_kucing.jpg?v=5",
     "deskripsi_singkat": "Tanaman obat berbunga putih keunguan menyerupai kumis kucing, kaya sinensetin untuk kesehatan saluran kemih dan antioksidan.",
     "manfaat": [
       {
@@ -616,7 +616,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Jangan dikonsumsi terus-menerus lebih dari 6 minggu tanpa jeda; konsultasikan ke dokter pada penyakit hati kronis atau ibu hamil.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Daun & Herba",
-    "asset_gambar": "assets/images/herbs/pegagan.jpg",
+    "asset_gambar": "assets/images/herbs/pegagan.jpg?v=5",
     "deskripsi_singkat": "Herba merambat berdaun bulat seperti kipas kaya triterpenoid asiatikosida untuk sirkulasi darah, kognisi, dan regenerasi sel.",
     "manfaat": [
       {
@@ -662,7 +662,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Aman sebagai pangan harian. Konsumsi ekstrak pekat dosis tinggi tidak dianjurkan bagi ibu hamil atau pasien pengguna obat pengencer darah karena kandungan eugenol dan vitamin K.",
     "kategori_utama": "Pencernaan",
     "bagian_digunakan": "Daun & Pucuk",
-    "asset_gambar": "assets/images/herbs/kemangi.jpg",
+    "asset_gambar": "assets/images/herbs/kemangi.jpg?v=5",
     "deskripsi_singkat": "Daun herbal aromatik khas Nusantara beraroma segar sitrus-manis yang kaya eugenol dan flavonoid untuk pencernaan, antioksidan, dan relaksasi.",
     "manfaat": [
       {
@@ -718,7 +718,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "WAJIB kupas tuntas kulit hijau dan bilas getah kuning (lateks/aloin) hingga bersih sebelum dikonsumsi karena getah kuning bersifat pencahar kuat dan tidak aman bagi ibu hamil serta penderita gangguan ginjal.",
     "kategori_utama": "Pencernaan",
     "bagian_digunakan": "Gel Daging Daun",
-    "asset_gambar": "assets/images/herbs/lidah_buaya.jpg",
+    "asset_gambar": "assets/images/herbs/lidah_buaya.jpg?v=5",
     "deskripsi_singkat": "Tanaman sukulen bergel bening kaya polisakarida acemannan yang menenangkan saluran pencernaan, menghidrasi, dan menjaga kesehatan kulit.",
     "manfaat": [
       {
@@ -764,7 +764,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Aman sebagai rempah dan teh harian (1–2 cangkir/hari). Ibu hamil sebaiknya tidak mengonsumsi ekstrak pekat dalam jumlah berlebihan.",
     "kategori_utama": "Relaksasi",
     "bagian_digunakan": "Batang & Daun",
-    "asset_gambar": "assets/images/herbs/serai.jpg",
+    "asset_gambar": "assets/images/herbs/serai.jpg?v=5",
     "deskripsi_singkat": "Rumput aromatik beraroma lemon segar yang kaya sitral untuk relaksasi, pencernaan, dan antioksidan harian.",
     "manfaat": [
       {
@@ -810,7 +810,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Umumnya sangat aman sebagai bahan pangan. Hindari konsumsi ekstrak pekat berlebihan pada penderita diare aktif.",
     "kategori_utama": "Relaksasi",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_pandan.jpg",
+    "asset_gambar": "assets/images/herbs/daun_pandan.jpg?v=5",
     "deskripsi_singkat": "Daun aromatik hijau khas Asia Tenggara yang harum alami, membantu relaksasi, meredakan nyeri ringan, dan menyegarkan minuman herbal.",
     "manfaat": [
       {
@@ -856,7 +856,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Bagi penderita diabetes yang mengonsumsi obat penurun gula darah, pantau kadar glukosa agar tidak turun terlalu rendah.",
     "kategori_utama": "Metabolisme",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_salam.jpg",
+    "asset_gambar": "assets/images/herbs/daun_salam.jpg?v=5",
     "deskripsi_singkat": "Daun rempah khas masakan Indonesia yang kaya flavonoid dan tanin untuk membantu menjaga kadar asam urat, kolesterol, dan gula darah.",
     "manfaat": [
       {
@@ -902,7 +902,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi berlebihan pada penderita GERD berat karena mentol dapat melemaskan katup kerongkongan bawah.",
     "kategori_utama": "Pernapasan",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_mint.jpg",
+    "asset_gambar": "assets/images/herbs/daun_mint.jpg?v=5",
     "deskripsi_singkat": "Daun herbal beraroma dingin segar tinggi mentol yang melegakan napas, menyegarkan pencernaan, dan meningkatkan fokus.",
     "manfaat": [
       {
@@ -948,7 +948,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi berlebihan jika sedang mengalami sembelit (konstipasi) karena kandungan tanin bersifat astringen.",
     "kategori_utama": "Pencernaan",
     "bagian_digunakan": "Daun Muda",
-    "asset_gambar": "assets/images/herbs/daun_jambu_biji.jpg",
+    "asset_gambar": "assets/images/herbs/daun_jambu_biji.jpg?v=5",
     "deskripsi_singkat": "Daun herbal kaya tanin dan kuersetin yang terkenal secara tradisional membantu meredakan diare ringan serta menjaga daya tahan tubuh.",
     "manfaat": [
       {
@@ -994,7 +994,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Konsumsi dalam takaran wajar dan tidak terus-menerus jangka panjang. Tidak dianjurkan bagi ibu hamil, menyusui, penderita hipotensi, atau gangguan saraf (Parkinson).",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_sirsak.jpg",
+    "asset_gambar": "assets/images/herbs/daun_sirsak.jpg?v=5",
     "deskripsi_singkat": "Daun hijau mengilap khas tanaman sirsak yang kaya flavonoid dan antioksidan untuk membantu meredakan peradangan ringan dan menjaga kesehatan sel.",
     "manfaat": [
       {
@@ -1040,7 +1040,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "TIDAK dianjurkan dalam dosis ekstrak bagi ibu hamil. Konsumsi terukur karena rasa pahit alami.",
     "kategori_utama": "Pencernaan",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_pepaya.jpg",
+    "asset_gambar": "assets/images/herbs/daun_pepaya.jpg?v=5",
     "deskripsi_singkat": "Daun menjari kaya enzim papain dan flavonoid yang mendukung pemecahan protein pencernaan, nafsu makan, dan daya tahan tubuh.",
     "manfaat": [
       {
@@ -1086,7 +1086,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi jus dalam jumlah sangat besar bagi penderita tekanan darah rendah atau gagal ginjal kronis yang membatasi kalium.",
     "kategori_utama": "Metabolisme",
     "bagian_digunakan": "Daun & Batang",
-    "asset_gambar": "assets/images/herbs/seledri.jpg",
+    "asset_gambar": "assets/images/herbs/seledri.jpg?v=5",
     "deskripsi_singkat": "Sayuran herbal aromatik kaya apigenin dan phthalide yang membantu menjaga kelenturan pembuluh darah dan tekanan darah sehat.",
     "manfaat": [
       {
@@ -1132,7 +1132,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari minum air perasan murni tanpa pengenceran pada penderita maag/GERD akut agar tidak mengiritasi lambung.",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Buah & Sari",
-    "asset_gambar": "assets/images/herbs/jeruk_nipis.jpg",
+    "asset_gambar": "assets/images/herbs/jeruk_nipis.jpg?v=5",
     "deskripsi_singkat": "Buah sitrus tropis kaya vitamin C dan hesperidin yang menyegarkan, meningkatkan daya tahan tubuh, dan membantu melegakan tenggorokan.",
     "manfaat": [
       {
@@ -1178,7 +1178,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Aman sebagai rempah dan teh herbal ringan. Hindari minyak esensial murni untuk diminum langsung.",
     "kategori_utama": "Relaksasi",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_jeruk_purut.jpg",
+    "asset_gambar": "assets/images/herbs/daun_jeruk_purut.jpg?v=5",
     "deskripsi_singkat": "Daun berlekuk angka 8 khas Nusantara beraroma sitrus kuat, bermanfaat menyegarkan napas, meredakan stres ringan, dan menyedapkan pangan sehat.",
     "manfaat": [
       {
@@ -1224,7 +1224,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Aman sebagai teh harian (1–2 cangkir). Hindari konsumsi biji/akarnya; ibu hamil sebaiknya konsumsi wajar saja.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Bunga",
-    "asset_gambar": "assets/images/herbs/bunga_telang.jpg",
+    "asset_gambar": "assets/images/herbs/bunga_telang.jpg?v=5",
     "deskripsi_singkat": "Bunga biru keunguan pekat kaya antioksidan antosianin ternatin untuk kesehatan mata, otak, relaksasi, dan pewarna pangan fungsional alami.",
     "manfaat": [
       {
@@ -1270,7 +1270,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi berlebihan pada penderita tekanan darah rendah (hipotensi) atau maag sensitif terhadap asam.",
     "kategori_utama": "Metabolisme",
     "bagian_digunakan": "Kelopak Bunga",
-    "asset_gambar": "assets/images/herbs/rosella.jpg",
+    "asset_gambar": "assets/images/herbs/rosella.jpg?v=5",
     "deskripsi_singkat": "Kelopak bunga merah delima berasa asam segar tinggi vitamin C dan antosianin yang mendukung kesehatan jantung dan tekanan darah.",
     "manfaat": [
       {
@@ -1316,7 +1316,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi bersamaan dengan kopi/teh berkafein tinggi atau pada penderita gangguan ginjal kronis tanpa konsultasi dokter.",
     "kategori_utama": "Antiinflamasi",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/binahong.jpg",
+    "asset_gambar": "assets/images/herbs/binahong.jpg?v=5",
     "deskripsi_singkat": "Daun merambat berbentuk hati berdaging tebal yang kaya saponin dan asam oleanolat untuk pemulihan jaringan dan antiinflamasi.",
     "manfaat": [
       {
@@ -1362,7 +1362,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "TIDAK dianjurkan bagi ibu hamil, penderita penyakit autoimun aktif, atau pengguna obat imunosupresan. Jangan konsumsi berlebihan jangka panjang.",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Daun & Herba",
-    "asset_gambar": "assets/images/herbs/meniran.jpg",
+    "asset_gambar": "assets/images/herbs/meniran.jpg?v=5",
     "deskripsi_singkat": "Herba tropis berdaun kecil tersusun rapi dengan senyawa filantin yang terkenal sebagai imunomodulator alami dan pelindung hati serta ginjal.",
     "manfaat": [
       {
@@ -1408,7 +1408,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "WAJIB dimasak/direbus terlebih dahulu (hindari jus mentah dalam jumlah besar jangka panjang untuk mencegah risiko papaverin pada paru).",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Daun",
-    "asset_gambar": "assets/images/herbs/daun_katuk.jpg",
+    "asset_gambar": "assets/images/herbs/daun_katuk.jpg?v=5",
     "deskripsi_singkat": "Sayuran herbal hijau gelap bergizi tinggi yang kaya vitamin A, C, zat besi, dan sterol untuk kesehatan ibu menyusui dan daya tahan tubuh.",
     "manfaat": [
       {
@@ -1454,7 +1454,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Konsumsi dalam porsi pangan/seduhan wajar (1–2 gelas/hari). Ibu hamil sebaiknya berkonsultasi sebelum konsumsi rutin.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Daun & Pucuk",
-    "asset_gambar": "assets/images/herbs/daun_beluntas.jpg",
+    "asset_gambar": "assets/images/herbs/daun_beluntas.jpg?v=5",
     "deskripsi_singkat": "Daun herbal pagar bertepi bergerigi halus beraroma khas yang kaya asam klorogenat untuk antioksidan, pencernaan, dan kesegaran tubuh alami.",
     "manfaat": [
       {
@@ -1500,7 +1500,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Hindari konsumsi mentah berlebihan pada penderita maag berat, GERD, pengguna pengencer darah (warfarin/aspirin), atau 1 minggu sebelum operasi.",
     "kategori_utama": "Imunitas",
     "bagian_digunakan": "Umbi Siung",
-    "asset_gambar": "assets/images/herbs/bawang_putih.jpg",
+    "asset_gambar": "assets/images/herbs/bawang_putih.jpg?v=5",
     "deskripsi_singkat": "Umbi rempah berkhasiat tinggi kaya senyawa alisin untuk daya tahan tubuh, kesehatan jantung, dan antimikroba alami.",
     "manfaat": [
       {
@@ -1546,7 +1546,7 @@ window.HERBAL_DB = [
     "kontraindikasi": "Konsumsi mentah berlebihan dapat memicu gas/kembung pada penderita IBS sensitif FODMAP.",
     "kategori_utama": "Antioksidan",
     "bagian_digunakan": "Umbi",
-    "asset_gambar": "assets/images/herbs/bawang_merah.jpg",
+    "asset_gambar": "assets/images/herbs/bawang_merah.jpg?v=5",
     "deskripsi_singkat": "Umbi merah keunguan kaya kuersetin dan prebiotik inulin yang mendukung kesehatan jantung, mikrobiota usus, dan imunitas.",
     "manfaat": [
       {
