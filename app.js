@@ -57,7 +57,7 @@ async function ensureModelLoaded() {
         executionProviders: ["wasm"]
       });
       if (dot) dot.className = "ai-dot ready";
-      if (txt) txt.textContent = "AI MobileNetV2 v6 31-Kelas (5-View TTA, Kebun + Google) siap — 30 Herbal + Bukan Herbal";
+      if (txt) txt.textContent = "AI MobileNetV2 v7 Kaggle 31-Kelas (5-View TTA) siap — 30 Herbal + Bukan Herbal";
       return ortSession;
     } catch (err) {
       if (dot) dot.className = "ai-dot error";
