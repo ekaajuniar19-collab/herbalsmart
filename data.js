@@ -68,9 +68,9 @@ window.CLASS_DISPLAY_NAMES = {
 };
 
 window.HERBAL_CONFIG = {
-  apkDownloadUrl: "https://drive.google.com/file/d/1dddYjHJ7TNW4rb33hbaOgf0rTqq7E9cB/view?usp=drivesdk",
-  apkDirectDownloadUrl: "https://drive.google.com/uc?export=download&id=1dddYjHJ7TNW4rb33hbaOgf0rTqq7E9cB",
-  apkFileName: "HerbalSmart-release.apk",
+  apkDownloadUrl: "https://ekaajuniar19-collab.github.io/herbalsmart/HerbalSmart-v8.apk",
+  apkDirectDownloadUrl: "https://ekaajuniar19-collab.github.io/herbalsmart/HerbalSmart-v8.apk",
+  apkFileName: "HerbalSmart-v8.apk",
   apkSizeText: "34,6 MB",
   modelPath: "assets/models/herbalsmart_mobilenetv2.onnx?v=9",
   confidenceThreshold: 0.50,
